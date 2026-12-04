@@ -9,6 +9,10 @@ const base = accountId => {
 };
 
 export default {
+  monitorTv: (accountId, params) =>
+    axios.get(`${base(accountId)}/monitor_tv`, { params }),
+  monitorTvDocument: accountId =>
+    axios.get(`${base(accountId)}/monitor_tv/document`),
   acwPolicy: accountId => axios.get(`${base(accountId)}/acw_policy`),
   updateAcwPolicy: (accountId, limits) =>
     axios.patch(`${base(accountId)}/acw_policy`, { limits }),

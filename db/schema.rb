@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_10_29_180000) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_03_190000) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2980,6 +2980,15 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_180000) do
     t.index ["created_by_id"], name: "index_jrc_flows_on_created_by_id"
   end
 
+  create_table "jrc_hoya_tv_connections", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.text "credentials", null: false
+    t.jsonb "settings", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_jrc_hoya_tv_connections_on_account_id", unique: true
+  end
+
   create_table "jrc_nico_commands", force: :cascade do |t|
     t.bigint "session_id", null: false
     t.uuid "request_id", null: false
@@ -5742,6 +5751,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_29_180000) do
   add_foreign_key "jrc_flows", "accounts"
   add_foreign_key "jrc_flows", "jrc_flow_connections", column: "connection_id"
   add_foreign_key "jrc_flows", "users", column: "created_by_id", on_delete: :nullify
+  add_foreign_key "jrc_hoya_tv_connections", "accounts"
   add_foreign_key "jrc_nico_commands", "jrc_nico_notices", column: "source_notice_id", on_delete: :nullify
   add_foreign_key "jrc_nico_commands", "jrc_nico_sessions", column: "session_id", on_delete: :cascade
   add_foreign_key "jrc_nico_delegations", "accounts", on_delete: :cascade

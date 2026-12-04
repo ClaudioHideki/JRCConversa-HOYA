@@ -3,6 +3,8 @@ namespace :api, defaults: { format: 'json' } do
     resources :accounts, only: [] do
       namespace :jrc_contact_center, module: 'accounts/jrc_contact_center' do
         get 'context', to: 'context#show'
+        get 'monitor_tv', to: 'monitor_tv#show'
+        get 'monitor_tv/document', to: 'monitor_tv#document'
         get 'customer_context', to: 'customer_context#show'
         resource :agent_state, only: %i[show update], controller: 'agent_states'
         resource :acw_policy, only: %i[show update], controller: 'acw_policies'

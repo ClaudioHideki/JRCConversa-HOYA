@@ -113,6 +113,12 @@ const navigationGroups = computed(() => [
     label: t('JRC_CONTACT_CENTER.NAV_GROUPS.MONITORING'),
     items: [
       {
+        name: 'jrc_contact_center_monitor_tv',
+        label: t('JRC_CONTACT_CENTER.MONITOR_TV.TITLE'),
+        icon: 'i-lucide-monitor',
+        visible: true,
+      },
+      {
         name: 'jrc_contact_center_recordings',
         label: t('JRC_CONTACT_CENTER.NAV.RECORDINGS'),
         icon: 'i-lucide-audio-waveform',

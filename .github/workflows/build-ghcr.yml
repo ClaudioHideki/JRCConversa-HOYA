@@ -64,7 +64,7 @@ jobs:
           echo "BASE_SHA=$BASE_SHA" >> "$GITHUB_ENV"
           git diff --check "$BASE_SHA" "$SOURCE_SHA"
           case "$COMPONENT" in
-            app) paths=(app config db lib enterprise public Gemfile Gemfile.lock package.json pnpm-lock.yaml docker/Dockerfile docker/entrypoints .github/workflows/build-ghcr.yml .github/workflows/sd-contact-softphone-native.yml) ;;
+            app) paths=(app config db lib enterprise public services/hoya-tv Gemfile Gemfile.lock package.json pnpm-lock.yaml docker/Dockerfile docker/entrypoints .github/workflows/build-ghcr.yml .github/workflows/sd-contact-softphone-native.yml) ;;
             nico-runtime) paths=(services/nico-runtime docker/nico-runtime.Dockerfile .github/workflows/build-ghcr.yml) ;;
             flows-sandbox) paths=(services/flows-sandbox) ;;
             *) exit 1 ;;
@@ -112,6 +112,8 @@ jobs:
         run: |
           ruby test/jrc_customers/identity_pure_test.rb
           ruby test/jrc_customers/company_link_decision_test.rb
+          python3 -B -m unittest discover -s test/hoya_tv -p 'test_*.py'
+          node --check services/hoya-tv/frontend/painel.js
           bundle exec ruby -Itest -e 'Dir["test/jrc_voice_quality/*_test.rb"].each { |file| require_relative file }'
           bundle exec ruby -Itest -e 'Dir["test/jrc_relationship/*_test.rb", "test/jrc_operations/*_test.rb"].each { |file| require_relative file }'
           node --test test/jrc_customers/*.test.mjs test/jrc_operations/*test.mjs test/jrc_consolidation/commercial_ui.test.mjs
@@ -127,6 +129,7 @@ jobs:
           app/javascript/dashboard/routes/dashboard/webphone
           app/javascript/dashboard/routes/dashboard/jrcRelationship
           app/javascript/dashboard/routes/dashboard/jrcContactCenter/components/specs
+          app/javascript/dashboard/routes/dashboard/jrcContactCenter/views/MonitorTvPage.spec.js
           app/javascript/dashboard/components-next/sidebar/specs
           app/javascript/dashboard/components-next/layout/specs
           app/javascript/dashboard/components-next/NewConversation

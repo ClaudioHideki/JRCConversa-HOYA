@@ -139,6 +139,7 @@ RUN apk update && apk add --no-cache \
   tzdata \
   postgresql-client \
   imagemagick \
+  python3 \
   ffmpeg \
   git \
   vips \

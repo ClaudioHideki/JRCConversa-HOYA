@@ -47,6 +47,12 @@ export const routes = [
     children: [
       { path: '', redirect: { name: 'jrc_contact_center_cockpit' } },
       {
+        path: 'monitor-tv',
+        name: 'jrc_contact_center_monitor_tv',
+        component: () => import('./views/MonitorTvPage.vue'),
+        meta: baseMeta,
+      },
+      {
         path: 'operacao',
         name: 'jrc_contact_center_cockpit',
         component: () => import('./views/AgentCockpit.vue'),

@@ -1,5 +1,21 @@
 {
   "JRC_CONTACT_CENTER": {
+    "MONITOR_TV": {
+      "TITLE": "Monitor TV HOYA",
+      "PERIOD": "Histórico · horário de Brasília",
+      "LAST_HOUR": "Última hora (móvel)",
+      "TODAY": "Hoje (móvel)",
+      "FIXED": "Período fixo",
+      "START": "Início",
+      "END": "Fim",
+      "APPLY": "Aplicar período",
+      "FULLSCREEN": "Tela cheia",
+      "CLOSE_TV": "Sair do modo TV",
+      "INVALID_PERIOD": "Selecione um período positivo de até sete dias, encerrado até agora.",
+      "FAILED": "Não foi possível atualizar. A última leitura válida e seus horários foram preservados; uma nova tentativa será feita automaticamente.",
+      "NOT_CONFIGURED": "O acesso HOYA ainda não foi configurado para esta conta. Um administrador deve importar a configuração privada no servidor.",
+      "WAITING": "Aguardando a primeira leitura válida. Esta tela será atualizada automaticamente."
+    },
     "TITLE": "JRC Contact Center",
     "AGENT": {
       "TITLE": "Estado do agente",
