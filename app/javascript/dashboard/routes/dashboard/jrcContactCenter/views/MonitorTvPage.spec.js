@@ -140,10 +140,19 @@ describe('HOYA monitor inside authenticated JRC', () => {
   it('expands TV even when native browser fullscreen is unavailable', async () => {
     wrapper = mount(MonitorTvPage, { attachTo: document.body });
     await flushPromises();
-    const button = wrapper
-      .findAll('button')
-      .find(item => item.text().endsWith('FULLSCREEN'));
-    await button.trigger('click');
+    expect(wrapper.find('header').exists()).toBe(false);
+    const data = { type: 'hoya-fullscreen' };
+    window.dispatchEvent(new MessageEvent('message', { source: window, data }));
+    await flushPromises();
+    expect(wrapper.get('section').classes()).not.toContain('h-dvh');
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        source: wrapper.get('iframe').element.contentWindow,
+        data,
+      })
+    );
+    await flushPromises();
+    expect(wrapper.get('section').classes()).toContain('h-dvh');
     expect(wrapper.get('section').classes()).toContain('fixed');
   });
   it('opens as a dialog and accepts only the two supported periods from its own frame', async () => {

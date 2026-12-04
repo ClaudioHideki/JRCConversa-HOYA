@@ -74,7 +74,7 @@ function applyWindow() {
   applied.value = { mode: mode.value };
 }
 
-function receiveMessage(event) {
+function receiveFrameMessage(event) {
   if (event.source !== frame.value?.contentWindow) return;
   if (event.data?.type === 'hoya-download') {
     const { text, filename } = event.data;
@@ -106,9 +106,6 @@ function receiveMessage(event) {
     ready = true;
     sendSnapshot();
   }
-  if (event.data?.type === 'hoya-display') {
-    expanded.value = event.data.tv === true;
-  }
 }
 
 function onFrameLoad() {
@@ -116,8 +113,15 @@ function onFrameLoad() {
   sendSnapshot();
 }
 
+function syncDisplayMode(tv) {
+  expanded.value = tv;
+  if (!tv && document.fullscreenElement === container.value) {
+    document.exitFullscreen?.();
+  }
+}
+
 function leaveTv() {
-  expanded.value = false;
+  syncDisplayMode(false);
   frame.value?.contentWindow.postMessage(
     { type: 'hoya-display', tv: false },
     '*'
@@ -138,6 +142,15 @@ async function fullscreen() {
     '*'
   );
   if (document.fullscreenEnabled) await container.value?.requestFullscreen?.();
+}
+
+function receiveMessage(event) {
+  if (event.source !== frame.value?.contentWindow) return;
+  if (event.data?.type === 'hoya-close') closeMonitor();
+  else if (event.data?.type === 'hoya-fullscreen') fullscreen();
+  else if (event.data?.type === 'hoya-display') {
+    syncDisplayMode(event.data.tv === true);
+  } else receiveFrameMessage(event);
 }
 
 watch(
@@ -193,6 +206,7 @@ onBeforeUnmount(() => {
     "
   >
     <header
+      v-if="!documentHtml || !hasData"
       class="flex shrink-0 items-center gap-2 border-b border-n-weak bg-n-solid-2 px-3 py-2 text-xs text-n-slate-12"
     >
       <h2 class="mr-auto font-bold">

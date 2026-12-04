@@ -14,9 +14,10 @@
       <div class="masthead-brand" aria-label="HOYA">HOYA</div>
       <div class="masthead-title">Monitoramento de atendimento</div>
       <div id="connection-badge" class="snapshot-badge">Aguardando coleta</div>
-      <div id="header-capture" class="header-capture">Dados da coleta</div>
       <span class="build-badge" title="Layout de referência — versão 7">V7</span>
       <div class="header-actions no-print">
+        <button type="button" id="fullscreen-monitor" class="header-button" hidden>Tela cheia</button>
+        <button type="button" id="close-monitor" class="header-button" hidden>Fechar monitor</button>
         <button type="button" id="toggle-tv" class="header-button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span data-label>Modo TV</span></button>
         <button type="button" id="toggle-theme" class="header-button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z"/></svg><span data-label>Escuro</span></button>
         <button type="button" id="export-csv" class="header-button icon-button" title="Exportar os dados desta aba em CSV" aria-label="Exportar CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></button>
@@ -101,13 +102,6 @@
       <section id="view-overview" role="tabpanel" aria-labelledby="nav-overview" hidden></section>
       <section id="view-agent" role="tabpanel" aria-labelledby="nav-agent" hidden></section>
       <section id="view-pauses" role="tabpanel" aria-labelledby="nav-pauses" hidden></section>
-      <div class="validation-line" id="validation-line"></div>
-      <details class="snapshot-details">
-        <summary>Período e origem dos dados</summary>
-        <div class="snapshot-strip" id="snapshot-strip"></div>
-      </details>
-      <details class="observations" id="observations"><summary id="observations-title">Observações e validações</summary><ul id="observations-list"></ul></details>
-      <footer class="page-footer"><span><strong>HOYA</strong> · Central de Atendimento · Layout V7</span><span>Coleta contínua no servidor · último resultado válido preservado em falhas.</span></footer>
       <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
       <noscript><p class="empty">Ative o JavaScript do navegador para consultar o painel.</p></noscript>
     </main>

@@ -53,7 +53,8 @@ assert.equal(ev("journeyTiming({journeyStartedAt:'2026-12-03T09:00:00-03:00'})")
 assert.equal(ev('journeyTiming({})'), null);
 ev("state.tab='monitor';renderMonitor();");
 assert.equal(document.querySelectorAll('[data-filter-namespace=queue-panel]').length, 0);
-assert.equal(document.getElementById('monitor-agent-sort').value, 'state');
+assert.equal(document.getElementById('monitor-agent-sort'), null);
+assert.equal(document.querySelectorAll('[data-agent-order]').length, 7);
 console.log('Passed: six-hour boundary, overdue and missing references, compact queue filters and agent ordering.');
 
 assert.ok(ev("statusCell('LoggedInAndNotACDAvailable','Pausa operacional')").includes('Pausa operacional'));
