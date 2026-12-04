@@ -193,3 +193,13 @@ Cadência observada nos logs locais de jobs, excluindo pausas longas da validaç
 
 - live: mediana 7.24 s, percentil 95 11.18 s, 2937 intervalos.
 - history: mediana 122.66 s, percentil 95 126.55 s, 184 intervalos.
+
+## Ajustes de apresentação e jornada — 04/12/2026
+
+O monitor abre em uma janela sobre o JRC, com fechar e modo TV. O histórico usa somente Última hora e Hoje, no seletor compacto junto às abas. O detalhe de atualização de cada fonte permanece disponível no controle Coleta. Os filtros duplicados do quadro lateral de filas foram retirados; os filtros superiores continuam controlando o quadro. Os cartões de filas são compactos e o percentual antes chamado No alvo é exibido como SLA, preservando a base e a janela informadas pela origem.
+
+A tabela pode ser ordenada por nome, situação, tempo logado ou fim da jornada. A regra solicitada é primeiro login do dia + seis horas, com vermelho a partir de 5h45 e indicação de excedente após seis horas. A referência é compartilhada por usuário, mantida no cache privado no servidor e não reinicia em reconexões observadas. O contador usa o horário da última coleta; uma fonte parada não aparenta atualização ao vivo.
+
+Limite da origem: User.LogonTime representa a sessão recebida da API. O sistema conserva o menor login observado no dia, no fuso de Brasília; não pode assegurar que não houve login anterior ao início da coleta, nem recuperar essa referência se o Redis for perdido. A tela identifica essa referência como primeiro login registrado e informa essa limitação. Login do dia anterior, futuro ou ausente não recebe fim de jornada inventado. A referência não depende de escolher histórico Última hora ou Hoje.
+
+O motivo atual de indisponibilidade vem de Agent.freeReasonDescription, validado na API real (161 endpoints; 50 motivos preenchidos na consulta de 04/12). Só aparece para o estado indisponível; motivo ausente é informado como tal, sem reutilizar pausas históricas. Aguardando e filas com espera recebem alerta vermelho pulsante; zero em fila recebe verde. Valores ausentes não são tratados como zero. A pulsação tem ciclo de 1,6 s e respeita a preferência de movimento reduzido, mantendo o vermelho estático nesse caso.

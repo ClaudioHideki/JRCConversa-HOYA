@@ -31,8 +31,13 @@
         <button class="nav-btn" id="nav-overview" data-tab="overview" role="tab" aria-controls="view-overview" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11h3v10m4 0V6h3v15m4 0V2h3v19"/></svg>Indicadores</button>
         <button class="nav-btn" id="nav-agent" data-tab="agent" role="tab" aria-controls="view-agent" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-3a7 7 0 0 1 14 0v3z"/></svg>Atendente</button>
         <button class="nav-btn" id="nav-pauses" data-tab="pauses" role="tab" aria-controls="view-pauses" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8v8m6-8v8"/></svg>Pausas</button>
+      <div class="live-controls no-print">
+        <label for="live-period">Histórico</label>
+        <select id="live-period"><option value="last_hour">Última hora</option><option value="today">Hoje</option></select>
+        <details class="live-status-details"><summary id="live-status-summary">Coleta</summary><div id="live-source-status" aria-label="Atualização de cada fonte"></div></details>
+      </div>
     </nav>
-    <main class="main"><div id="live-source-status" class="snapshot-strip" aria-label="Atualização de cada fonte"></div>
+    <main class="main">
       <form class="filters no-print" id="filter-form" aria-label="Filtros dos painéis">
         <div class="field field-campaign">
           <span class="field-label" id="campaign-filter-label">Campanhas</span>

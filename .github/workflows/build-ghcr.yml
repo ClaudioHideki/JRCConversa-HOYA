@@ -113,6 +113,7 @@ jobs:
           ruby test/jrc_customers/identity_pure_test.rb
           ruby test/jrc_customers/company_link_decision_test.rb
           python3 -B -m unittest discover -s test/hoya_tv -p 'test_*.py'
+          bundle exec ruby test/jrc_hoya_tv/journey_test.rb
           node --check services/hoya-tv/frontend/painel.js
           bundle exec ruby -Itest -e 'Dir["test/jrc_voice_quality/*_test.rb"].each { |file| require_relative file }'
           bundle exec ruby -Itest -e 'Dir["test/jrc_relationship/*_test.rb", "test/jrc_operations/*_test.rb"].each { |file| require_relative file }'

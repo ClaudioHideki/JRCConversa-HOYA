@@ -40,3 +40,30 @@ const nodes = document.getElementById('view-queues').innerHTML;
 replace(snapshot('three', { ...data, queues: [] }));
 assert.equal(document.getElementById('view-queues').innerHTML, nodes);
 console.log('Passed: stable teams, filters, empty selection, display modes, cache invalidation, pause total, CSV and unchanged-version rendering.');
+
+// The red warning starts exactly 15 minutes before six hours.
+ev("data.meta.captureStartedAt='2026-12-04T14:44:59-03:00';");
+assert.equal(ev("journeyTiming({journeyStartedAt:'2026-12-04T09:00:00-03:00'}).remaining"), 901);
+assert.ok(ev("journeyCell({journeyStartedAt:'2026-12-04T09:00:00-03:00'})").includes('journey-normal'));
+ev("data.meta.captureStartedAt='2026-12-04T14:45:00-03:00';");
+assert.ok(ev("journeyCell({journeyStartedAt:'2026-12-04T09:00:00-03:00'})").includes('journey-alert'));
+ev("data.meta.captureStartedAt='2026-12-04T15:01:00-03:00';");
+assert.ok(ev("journeyCell({journeyStartedAt:'2026-12-04T09:00:00-03:00'})").includes('Excedida'));
+assert.equal(ev("journeyTiming({journeyStartedAt:'2026-12-03T09:00:00-03:00'})"), null);
+assert.equal(ev('journeyTiming({})'), null);
+ev("state.tab='monitor';renderMonitor();");
+assert.equal(document.querySelectorAll('[data-filter-namespace=queue-panel]').length, 0);
+assert.equal(document.getElementById('monitor-agent-sort').value, 'state');
+console.log('Passed: six-hour boundary, overdue and missing references, compact queue filters and agent ordering.');
+
+assert.ok(ev("statusCell('LoggedInAndNotACDAvailable','Pausa operacional')").includes('Pausa operacional'));
+assert.ok(!ev("statusCell('WaitingForCall','Pausa antiga')").includes('Pausa antiga'));
+assert.ok(ev("statusCell('LoggedInAndNotACDAvailable','<script>')").includes('&lt;script&gt;'));
+const waitingRow = structuredClone(data.queues[0]);
+waitingRow.waiting = 1;
+assert.ok(ev(`queueCard(${JSON.stringify(waitingRow)})`).includes('has-waiting alert-pulse'));
+waitingRow.waiting = 0;
+assert.ok(ev(`queueCard(${JSON.stringify(waitingRow)})`).includes('queue-clear'));
+waitingRow.waiting = null;
+assert.ok(!ev(`queueCard(${JSON.stringify(waitingRow)})`).includes('queue-clear'));
+console.log('Passed: API reason display, escaping, current-state gating and red/green waiting alerts.');

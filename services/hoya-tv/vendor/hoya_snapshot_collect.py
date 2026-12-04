@@ -19,7 +19,7 @@ LIVE_FIELDS = {
         "agentDescription", "agentName", "campaignName", "currentState",
         "userName", "mediaType", "queueName",
         "waitingTime", "wrappingTime", "talkTimeLive", "talkTimeNonLive",
-        "durationState", "loginTime",
+        "durationState", "loginTime", "freeReasonDescription", "unavailableReason",
     ]),
     "users": ("User", [
         "userName", "displayName", "userState", "endpointsStatus",

@@ -5,6 +5,7 @@ import API from 'dashboard/api/jrcContactCenter';
 
 vi.mock('vue-router', () => ({
   useRoute: () => ({ params: { accountId: '1' } }),
+  useRouter: () => ({ push: vi.fn() }),
 }));
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: key => key }) }));
 vi.mock('dashboard/api/jrcContactCenter', () => ({
@@ -144,5 +145,30 @@ describe('HOYA monitor inside authenticated JRC', () => {
       .find(item => item.text().endsWith('FULLSCREEN'));
     await button.trigger('click');
     expect(wrapper.get('section').classes()).toContain('fixed');
+  });
+  it('opens as a dialog and accepts only the two supported periods from its own frame', async () => {
+    wrapper = mount(MonitorTvPage, { attachTo: document.body });
+    await flushPromises();
+    expect(wrapper.attributes('role')).toBe('dialog');
+    expect(wrapper.find('input[type="datetime-local"]').exists()).toBe(false);
+    const frame = wrapper.get('iframe').element;
+    API.monitorTv.mockClear();
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        source: frame.contentWindow,
+        data: { type: 'hoya-period', mode: 'today' },
+      })
+    );
+    await flushPromises();
+    expect(API.monitorTv).toHaveBeenCalledWith('1', { mode: 'today' });
+    API.monitorTv.mockClear();
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        source: frame.contentWindow,
+        data: { type: 'hoya-period', mode: 'fixed' },
+      })
+    );
+    await flushPromises();
+    expect(API.monitorTv).not.toHaveBeenCalled();
   });
 });

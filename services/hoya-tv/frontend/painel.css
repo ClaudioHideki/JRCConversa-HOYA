@@ -860,3 +860,25 @@ body.dark-mode:not([data-view=monitor]) .pause-summary .pause-total-card>.metric
 .dark-mode .multi-footer [data-multi-none]:hover,.dark-mode .multi-footer [data-monitor-none]:hover{background:#294761;color:#e5f2ff}
 @media(max-width:620px){.multi-count{font-size:10px}.multi-option-label>span{font-size:11px}.multi-only{min-width:53px;min-height:28px}.multi-footer .button{min-height:31px}.multi-filter .multi-options{max-height:min(250px,38vh)}.filter-channel .multi-popover{left:0;right:auto;max-width:calc(100vw - 52px)}}
 @media print{.multi-filter .multi-popover,.multi-count,.multi-only{display:none!important}}
+
+/* Compact TV controls and queue cards; preserve the V7 color system. */
+.nav{display:flex;align-items:center;flex-wrap:wrap;gap:0;overflow:visible}
+.nav-btn{padding:9px 11px;font-size:12px;white-space:nowrap}
+.live-controls{margin-left:auto;display:flex;align-items:center;gap:6px;padding:5px 9px;font-size:11px}
+.live-controls select,.monitor-sort-label select{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:5px;padding:4px 6px}
+.live-status-details{position:relative}.live-status-details summary{cursor:pointer;white-space:nowrap;font-weight:600}
+.live-status-details #live-source-status{position:absolute;right:0;top:24px;z-index:30;display:grid;gap:5px;min-width:280px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:7px;box-shadow:0 4px 15px #0002}
+.live-ok{color:#248052}.live-pending{color:#b77913}.monitor-sort-label{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:11px}
+.queue-side-panel{padding:10px}.queue-side-panel .section-head{margin-bottom:6px}.queue-side-panel .section-head h2{font-size:15px}.queue-side-panel .section-head p{font-size:10px}
+.queue-side-panel .queue-card-list{gap:4px;align-content:start}.queue-side-panel .queue-card{padding:5px 7px;min-height:46px;gap:4px}.queue-side-panel .queue-name{font-size:11px}.queue-side-panel .queue-campaign{font-size:9px}.queue-side-panel .queue-stat>span{font-size:9px}.queue-side-panel .queue-stat>strong{font-size:15px}.queue-side-panel .queue-card-actions{gap:3px}.queue-side-panel .queue-detail-toggle{padding:2px 4px;font-size:9px}.queue-side-panel .queue-members{font-size:9px}
+.journey-normal,.journey-alert{display:flex;flex-direction:column;gap:2px;padding:4px 6px;border-radius:5px;white-space:nowrap}.journey-normal{color:#245e47;background:#e8f6ed}.journey-alert{color:#a61928;background:#ffe4e6;font-weight:700}.journey-normal small,.journey-alert small{font-size:10px}.dark-mode .journey-normal{background:#163c2c;color:#9be4bb}.dark-mode .journey-alert{background:#641b2b;color:#ffd6dc}
+
+.unavailable-reason{display:block;max-width:170px;margin-top:3px;font-size:10px;line-height:1.25;color:var(--muted);overflow-wrap:anywhere}
+.queue-side-panel .queue-card.queue-clear{background:#f0faf3;border-color:#a6d7b8;border-left-color:#2d995a}.queue-card.queue-clear .queue-stat.waiting strong{color:#227946}
+.queue-side-panel .queue-card.has-waiting,.queue-attention-bar.alert-pulse,.reference-kpi.alert-pulse{background-image:none;background-color:#fff1f2;border-color:#e98792;color:#a61928}
+.queue-card.has-waiting .queue-stat.waiting strong,.reference-kpi.alert-pulse .kpi-value,.reference-kpi.alert-pulse .kpi-icon{color:#b91c32}
+.alert-pulse{animation:hoya-wait-alert 1.6s ease-in-out infinite}
+@keyframes hoya-wait-alert{0%,100%{box-shadow:inset 0 0 0 1px #dc354533}50%{box-shadow:inset 0 0 0 2px #dc3545aa}}
+.dark-mode .queue-side-panel .queue-card.queue-clear{background:#183d2b;border-color:#3b8054}.dark-mode .queue-card.queue-clear .queue-stat.waiting strong{color:#a3ebbc}
+.dark-mode .queue-side-panel .queue-card.has-waiting,.dark-mode .queue-attention-bar.alert-pulse,.dark-mode .reference-kpi.alert-pulse{background:#551b29;color:#ffe1e5;border-color:#c85a70}.dark-mode .queue-card.has-waiting .queue-stat.waiting strong,.dark-mode .reference-kpi.alert-pulse .kpi-value,.dark-mode .reference-kpi.alert-pulse .kpi-icon{color:#ffd1da}
+@media(prefers-reduced-motion:reduce){.alert-pulse{animation:none;box-shadow:inset 0 0 0 2px #dc3545}}

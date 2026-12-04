@@ -25,6 +25,12 @@ class FakeClient:
 
 
 class BridgeTests(unittest.TestCase):
+    def test_current_unavailable_reason_is_normalized_from_agent(self):
+        raw = {'live': {'agents': block([{'agentName': 'endpoint', 'userName': 'reader',
+                'currentState': 'LoggedInAndNotACDAvailable', 'freeReasonDescription': 'Reunião'}])}}
+        result = bridge.normalize_snapshot(raw, '2026-12-04 09:00:00', '2026-12-04 10:00:00')
+        self.assertEqual(result['agents'][0]['unavailableReason'], 'Reunião')
+
     def request(self, group='live'):
         return {'config': {'base_url': 'https://example.invalid', 'username': 'reader', 'password': 'local-test'},
                 'group': group, 'start': '2026-12-03 09:00:00', 'end': '2026-12-03 10:00:00'}

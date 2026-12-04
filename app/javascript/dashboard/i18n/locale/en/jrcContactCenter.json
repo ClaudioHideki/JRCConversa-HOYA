@@ -2,6 +2,7 @@
   "JRC_CONTACT_CENTER": {
     "MONITOR_TV": {
       "TITLE": "Monitor TV HOYA",
+      "CLOSE": "Fechar monitor",
       "PERIOD": "Histórico · horário de Brasília",
       "LAST_HOUR": "Última hora (móvel)",
       "TODAY": "Hoje (móvel)",

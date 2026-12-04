@@ -349,6 +349,7 @@ def normalize_snapshot(snapshot, start, end, timezone="America/Sao_Paulo", whats
             "queue": texto(row.get("queueName"), "Não informado"),
             "channel": canal(row.get("mediaType"), campaign, whatsapp_campaigns),
             "state": texto(row.get("currentState"), "Não informado"),
+            "unavailableReason": texto(row.get("freeReasonDescription")) or None,
             "stateSeconds": state_seconds,
             "stateTimingSource": "Agent.durationState" if "durationState" in row else None,
             "stateTimingStatus": state_status,

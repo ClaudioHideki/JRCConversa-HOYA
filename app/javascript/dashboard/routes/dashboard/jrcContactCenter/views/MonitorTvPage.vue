@@ -1,11 +1,12 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, toRaw, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import JrcContactCenterAPI from 'dashboard/api/jrcContactCenter';
 
 const { t } = useI18n();
 const route = useRoute();
+const router = useRouter();
 const accountId = computed(() => route.params.accountId);
 const frame = ref(null);
 const container = ref(null);
@@ -14,8 +15,6 @@ const configured = ref(null);
 const failed = ref(false);
 const expanded = ref(false);
 const mode = ref('last_hour');
-const start = ref('');
-const end = ref('');
 const applied = ref({ mode: 'last_hour' });
 const snapshot = ref(null);
 const invalidWindow = ref(false);
@@ -71,25 +70,8 @@ async function poll(version) {
 }
 
 function applyWindow() {
-  const selection = { mode: mode.value };
   invalidWindow.value = false;
-  if (mode.value === 'fixed') {
-    const begin = new Date(`${start.value}:00-03:00`);
-    const finish = new Date(`${end.value}:00-03:00`);
-    if (
-      !Number.isFinite(begin.getTime()) ||
-      !Number.isFinite(finish.getTime()) ||
-      finish <= begin ||
-      finish - begin > 7 * 86400000 ||
-      finish > Date.now() + 60000
-    ) {
-      invalidWindow.value = true;
-      return;
-    }
-    selection.start = begin.toISOString();
-    selection.end = finish.toISOString();
-  }
-  applied.value = selection;
+  applied.value = { mode: mode.value };
 }
 
 function receiveMessage(event) {
@@ -113,6 +95,13 @@ function receiveMessage(event) {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  if (
+    event.data?.type === 'hoya-period' &&
+    ['last_hour', 'today'].includes(event.data.mode)
+  ) {
+    mode.value = event.data.mode;
+    applyWindow();
+  }
   if (event.data?.type === 'hoya-ready') {
     ready = true;
     sendSnapshot();
@@ -133,6 +122,13 @@ function leaveTv() {
     { type: 'hoya-display', tv: false },
     '*'
   );
+}
+
+function closeMonitor() {
+  router.push({
+    name: 'jrc_contact_center_cockpit',
+    params: { accountId: accountId.value },
+  });
 }
 
 async function fullscreen() {
@@ -186,62 +182,25 @@ onBeforeUnmount(() => {
 <template>
   <section
     ref="container"
-    class="flex min-h-full flex-col bg-n-background"
-    :class="expanded ? 'fixed inset-0 z-[100] h-dvh' : 'h-full'"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="t('JRC_CONTACT_CENTER.MONITOR_TV.TITLE')"
+    class="fixed z-[100] flex flex-col overflow-hidden rounded-xl bg-n-background shadow-2xl ring-1 ring-n-weak"
+    :class="
+      expanded
+        ? 'fixed inset-0 z-[100] h-dvh'
+        : 'inset-3 h-[calc(100dvh-1.5rem)]'
+    "
   >
-    <form
-      class="flex shrink-0 flex-wrap items-end gap-3 border-b border-n-weak bg-n-solid-2 p-3 text-xs text-n-slate-12"
-      @submit.prevent="applyWindow"
+    <header
+      class="flex shrink-0 items-center gap-2 border-b border-n-weak bg-n-solid-2 px-3 py-2 text-xs text-n-slate-12"
     >
-      <h2 class="my-auto font-bold">
+      <h2 class="mr-auto font-bold">
         {{ t('JRC_CONTACT_CENTER.MONITOR_TV.TITLE') }}
       </h2>
-      <label class="flex flex-col gap-1">
-        {{ t('JRC_CONTACT_CENTER.MONITOR_TV.PERIOD') }}
-        <select
-          v-model="mode"
-          class="rounded border border-n-weak bg-n-solid-1 p-2"
-        >
-          <option value="last_hour">
-            {{ t('JRC_CONTACT_CENTER.MONITOR_TV.LAST_HOUR') }}
-          </option>
-          <option value="today">
-            {{ t('JRC_CONTACT_CENTER.MONITOR_TV.TODAY') }}
-          </option>
-          <option value="fixed">
-            {{ t('JRC_CONTACT_CENTER.MONITOR_TV.FIXED') }}
-          </option>
-        </select>
-      </label>
-      <template v-if="mode === 'fixed'">
-        <label class="flex flex-col gap-1">
-          {{ t('JRC_CONTACT_CENTER.MONITOR_TV.START') }}
-          <input
-            v-model="start"
-            type="datetime-local"
-            required
-            class="rounded border border-n-weak bg-n-solid-1 p-2"
-          />
-        </label>
-        <label class="flex flex-col gap-1">
-          {{ t('JRC_CONTACT_CENTER.MONITOR_TV.END') }}
-          <input
-            v-model="end"
-            type="datetime-local"
-            required
-            class="rounded border border-n-weak bg-n-solid-1 p-2"
-          />
-        </label>
-      </template>
-      <button
-        type="submit"
-        class="rounded-lg bg-n-blue-9 px-3 py-2 font-semibold text-white"
-      >
-        {{ t('JRC_CONTACT_CENTER.MONITOR_TV.APPLY') }}
-      </button>
       <button
         type="button"
-        class="ml-auto rounded-lg border border-n-weak px-3 py-2"
+        class="rounded-lg border border-n-weak px-3 py-1.5"
         @click="fullscreen"
       >
         {{ t('JRC_CONTACT_CENTER.MONITOR_TV.FULLSCREEN') }}
@@ -249,12 +208,19 @@ onBeforeUnmount(() => {
       <button
         v-if="expanded"
         type="button"
-        class="rounded-lg border border-n-weak px-3 py-2"
+        class="rounded-lg border border-n-weak px-3 py-1.5"
         @click="leaveTv"
       >
         {{ t('JRC_CONTACT_CENTER.MONITOR_TV.CLOSE_TV') }}
       </button>
-    </form>
+      <button
+        type="button"
+        class="rounded-lg bg-n-blue-9 px-3 py-1.5 font-semibold text-white"
+        @click="closeMonitor"
+      >
+        {{ t('JRC_CONTACT_CENTER.MONITOR_TV.CLOSE') }}
+      </button>
+    </header>
     <p
       v-if="invalidWindow"
       role="alert"

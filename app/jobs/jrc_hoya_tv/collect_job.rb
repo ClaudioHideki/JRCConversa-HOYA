@@ -49,6 +49,7 @@ class JrcHoyaTv::CollectJob < ApplicationJob
       state['error'] = result['error']
       state['failures'] = state.fetch('failures', 0) + 1
     else
+      JrcHoyaTv::Journey.apply(cache, result) if group == 'live'
       merge_result(state, result)
       cache.private_write("private:#{cache.scope(group)}", result.slice('raw'))
       cache.private_write("session:#{group}", result.slice('cookies'))
