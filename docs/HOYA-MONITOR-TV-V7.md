@@ -229,3 +229,15 @@ O indicador consolidado Agentes disponíveis, no cabeçalho da equipe, conta use
 A entrega não muda a regra de seis horas nem a tolerância de 5h45, não requer migração e não altera os cálculos de TMA/TME em estudo.
 
 Validação local desta revisão: sete testes Vue, verificações de sintaxe, lint dos arquivos Vue e verificação dos fontes alterados aprovados. O harness existente de atualização, filtros/CSV e alertas passou. A conferência específica exercitou os sete cabeçalhos, ordenação numérica crescente/decrescente, ausência ao final, prioridades da jornada, seleções de 15 minutos/excedidas e contagem de agentes distintos. Navegador autenticado confirmou o cabeçalho único, filtro de disponíveis, ordenação e fechar; os assets de produção foram compilados.
+
+## Todos os atendentes e jornada só em voz — 07/12/2026
+
+A aba Atendente oferece Todos os atendentes como primeira opção e seleção inicial. Os cartões, comparativos, detalhamento diário e CSV consolidam os registros carregados após os filtros superiores. A média continua calculada por registro; não se faz média de médias individuais. A escolha de uma pessoa mantém a visão individual anterior. Na tabela de pausas, a seleção de todos identifica o atendente de cada linha; o total soma intervalos por pessoa e pode incluir sobreposições entre pessoas. O escopo de pausas por pessoa continua independente dos filtros de campanha/fila/canal.
+
+Fim da jornada, a cor de proximidade/excedente, a ordenação e os filtros de jornada são aplicados somente aos endpoints de voz. WhatsApp/Chat e demais canais continuam nas tabelas e nos totais, com traço neutro na coluna e sem jornada no CSV. Próximos 15 minutos e Jornada excedida incluem somente os endpoints de voz conectados com referência válida.
+
+A identificação de voz usa o canal Voz/Voice informado. Quando a API devolve mídia não específica, a regra de jornada reconhece o identificador de endpoint terminado exatamente em .Voice, conforme a convenção dos endpoints HOYA apresentada pelo usuário. Essa regra fica restrita à jornada e não reclassifica os indicadores de canal ou a contagem de disponíveis. Um canal explícito Chat/WhatsApp prevalece sobre o nome. Endpoints sem canal e sem essa identificação ficam sem jornada.
+
+Na amostra local previamente validada, 21 endpoints tinham canal conhecido e não houve conflito entre o identificador .Voice e outro canal explícito; havia 35 endpoints disponíveis .Voice. Isso confirma a aplicação da convenção nessa amostra, sem prometer classificação para identificadores diferentes.
+
+O início continua sendo o primeiro login do usuário registrado no dia, compartilhado no cache, conforme a regra existente. As seis horas e o alerta a partir de 5h45 não mudam; a alteração restringe a apresentação aos endpoints de voz. Não exige migração ou reimportação de credenciais.

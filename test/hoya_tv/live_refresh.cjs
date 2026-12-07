@@ -43,13 +43,13 @@ console.log('Passed: stable teams, filters, empty selection, display modes, cach
 
 // The red warning starts exactly 15 minutes before six hours.
 ev("data.meta.captureStartedAt='2026-12-04T14:44:59-03:00';");
-assert.equal(ev("journeyTiming({journeyStartedAt:'2026-12-04T09:00:00-03:00'}).remaining"), 901);
-assert.ok(ev("journeyCell({journeyStartedAt:'2026-12-04T09:00:00-03:00'})").includes('journey-normal'));
+assert.equal(ev("journeyTiming({channel:'Voz',journeyStartedAt:'2026-12-04T09:00:00-03:00'}).remaining"), 901);
+assert.ok(ev("journeyCell({channel:'Voz',journeyStartedAt:'2026-12-04T09:00:00-03:00'})").includes('journey-normal'));
 ev("data.meta.captureStartedAt='2026-12-04T14:45:00-03:00';");
-assert.ok(ev("journeyCell({journeyStartedAt:'2026-12-04T09:00:00-03:00'})").includes('journey-alert'));
+assert.ok(ev("journeyCell({channel:'Voz',journeyStartedAt:'2026-12-04T09:00:00-03:00'})").includes('journey-alert'));
 ev("data.meta.captureStartedAt='2026-12-04T15:01:00-03:00';");
-assert.ok(ev("journeyCell({journeyStartedAt:'2026-12-04T09:00:00-03:00'})").includes('Excedida'));
-assert.equal(ev("journeyTiming({journeyStartedAt:'2026-12-03T09:00:00-03:00'})"), null);
+assert.ok(ev("journeyCell({channel:'Voz',journeyStartedAt:'2026-12-04T09:00:00-03:00'})").includes('Excedida'));
+assert.equal(ev("journeyTiming({channel:'Voz',journeyStartedAt:'2026-12-03T09:00:00-03:00'})"), null);
 assert.equal(ev('journeyTiming({})'), null);
 ev("state.tab='monitor';renderMonitor();");
 assert.equal(document.querySelectorAll('[data-filter-namespace=queue-panel]').length, 0);
